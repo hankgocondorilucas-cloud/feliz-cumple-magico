@@ -5,9 +5,13 @@ import { readCardFromSearch } from './utils/urlCodec';
 import { CreatorMode } from './components/CreatorMode';
 import { GiftMode } from './components/GiftMode';
 
+const DRAFT_KEY = 'feliz-cumple-magico-draft';
+
 const DEFAULT_FORM_DATA: BirthdayCardData = {
   recipientName: '',
   senderName: '',
+  birthdayDate: '',
+  completedAge: undefined,
   message:
     '¡Feliz cumpleaños! Que este nuevo año esté lleno de salud, alegrías, risas y sueños cumplidos. ¡Disfruta muchísimo tu día!',
   mediaUrl: '',
@@ -15,12 +19,27 @@ const DEFAULT_FORM_DATA: BirthdayCardData = {
   melody: 'musicbox',
 };
 
+function loadDraft(): BirthdayCardData {
+  try {
+    const saved = localStorage.getItem(DRAFT_KEY);
+    if (!saved) return DEFAULT_FORM_DATA;
+    const parsed = JSON.parse(saved) as Partial<BirthdayCardData>;
+    return { ...DEFAULT_FORM_DATA, ...parsed };
+  } catch {
+    return DEFAULT_FORM_DATA;
+  }
+}
+
 export function App() {
   const [urlState, setUrlState] = useState(() =>
     readCardFromSearch(window.location.search)
   );
-  const [formData, setFormData] = useState<BirthdayCardData>(DEFAULT_FORM_DATA);
+  const [formData, setFormData] = useState<BirthdayCardData>(loadDraft);
   const [previewData, setPreviewData] = useState<BirthdayCardData | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(formData));
+  }, [formData]);
 
   useEffect(() => {
     const onPopState = () => {

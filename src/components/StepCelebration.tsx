@@ -99,8 +99,25 @@ export function StepCelebration({
           className={`text-3xl sm:text-4xl leading-tight mb-5 ${theme.headingFont} ${theme.textPrimary}`}
         >
           ¡Feliz Cumpleaños,{' '}
-          <span className={theme.accentText}>{data.recipientName}</span>!
+          <span className={theme.accentText}>{data.recipientName}</span>
+          {data.completedAge ? `, ${data.completedAge} años!` : '!'}
         </h1>
+
+        {data.completedAge && (
+          <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold mb-5 ${theme.pillBadge}`}>
+            🎂 ¡{data.completedAge} años cumplidos!
+          </div>
+        )}
+
+        {data.birthdayDate && (
+          <p className={`text-sm sm:text-base mb-5 ${theme.textSecondary}`}>
+            Celebrando el {new Date(`${data.birthdayDate}T12:00:00`).toLocaleDateString('es-ES', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })}
+          </p>
+        )}
 
         {data.mediaUrl && !imageError && (
           <div className="mb-6 rounded-2xl overflow-hidden border border-white/15 shadow-lg bg-black/15">

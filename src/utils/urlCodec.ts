@@ -3,6 +3,8 @@ import type { BirthdayCardData, MelodyId, ThemeId } from '../types/birthday';
 interface CompactPayload {
   n: string;
   s?: string;
+  d?: string;
+  g?: number;
   m: string;
   i?: string;
   t: ThemeId;
@@ -57,14 +59,18 @@ export function encodeBirthdayData(data: BirthdayCardData): string {
   };
 
   const trimmedSender = data.senderName?.trim();
-  if (trimmedSender) {
-    payload.s = trimmedSender;
+  if (trimmedSender) payload.s = trimmedSender;
+
+  if (data.birthdayDate && /^\d{4}-\d{2}-\d{2}$/.test(data.birthdayDate)) {
+    payload.d = data.birthdayDate;
+  }
+
+  if (typeof data.completedAge === 'number' && data.completedAge >= 1 && data.completedAge <= 120) {
+    payload.g = Math.floor(data.completedAge);
   }
 
   const safeMedia = sanitizeMediaUrl(data.mediaUrl);
-  if (safeMedia) {
-    payload.i = safeMedia;
-  }
+  if (safeMedia) payload.i = safeMedia;
 
   const json = JSON.stringify(payload);
   const utf8Bytes = new TextEncoder().encode(json);
@@ -78,18 +84,16 @@ export function decodeBirthdayData(encoded: string): BirthdayCardData | null {
     const json = new TextDecoder().decode(bytes);
     const parsed = JSON.parse(json) as Partial<CompactPayload>;
 
-    if (!parsed || typeof parsed.n !== 'string' || !parsed.n.trim()) {
-      return null;
-    }
+    if (!parsed || typeof parsed.n !== 'string' || !parsed.n.trim()) return null;
 
-    const theme: ThemeId =
-      parsed.t && VALID_THEMES.includes(parsed.t) ? parsed.t : 'neon';
-    const melody: MelodyId =
-      parsed.a && VALID_MELODIES.includes(parsed.a) ? parsed.a : 'musicbox';
+    const theme: ThemeId = parsed.t && VALID_THEMES.includes(parsed.t) ? parsed.t : 'neon';
+    const melody: MelodyId = parsed.a && VALID_MELODIES.includes(parsed.a) ? parsed.a : 'musicbox';
 
     return {
       recipientName: parsed.n.trim(),
       senderName: typeof parsed.s === 'string' && parsed.s.trim() ? parsed.s.trim() : undefined,
+      birthdayDate: typeof parsed.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.d) ? parsed.d : undefined,
+      completedAge: typeof parsed.g === 'number' && parsed.g >= 1 && parsed.g <= 120 ? parsed.g : undefined,
       message: typeof parsed.m === 'string' ? parsed.m : '',
       mediaUrl: typeof parsed.i === 'string' ? sanitizeMediaUrl(parsed.i) : undefined,
       theme,

@@ -15,6 +15,8 @@ import {
   User,
   Wand2,
   X,
+  CalendarDays,
+  Cake,
 } from 'lucide-react';
 import type { BirthdayCardData, MelodyId, ThemeId } from '../types/birthday';
 import { THEME_LIST } from '../utils/themes';
@@ -59,6 +61,10 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
   const validate = (): boolean => {
     if (!formData.recipientName.trim()) {
       setNameError(true);
+      return false;
+    }
+    if (formData.mediaUrl?.trim() && !sanitizeMediaUrl(formData.mediaUrl)) {
+      setMediaError(true);
       return false;
     }
     return true;
@@ -152,6 +158,35 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
           </p>
         </header>
 
+        <div className="mb-5 rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3">
+          <div className="flex items-center justify-between mb-2 text-xs">
+            <span className="font-semibold text-indigo-100">Progreso de tu tarjeta</span>
+            <span className="text-fuchsia-200">
+              {Math.round(([
+                formData.recipientName.trim(),
+                formData.message.trim(),
+                formData.theme,
+                formData.melody,
+                formData.senderName?.trim() || formData.birthdayDate || formData.completedAge,
+              ].filter(Boolean).length / 5) * 100)}%
+            </span>
+          </div>
+          <div className="h-2 overflow-hidden rounded-full bg-black/30">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 via-pink-500 to-amber-400 transition-all duration-500"
+              style={{
+                width: `${Math.round(([
+                  formData.recipientName.trim(),
+                  formData.message.trim(),
+                  formData.theme,
+                  formData.melody,
+                  formData.senderName?.trim() || formData.birthdayDate || formData.completedAge,
+                ].filter(Boolean).length / 5) * 100)}%`,
+              }}
+            />
+          </div>
+        </div>
+
         {/* Form Card */}
         <form
           onSubmit={handleGenerateLink}
@@ -208,6 +243,71 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
               placeholder="Ej. Tu mejor amiga, Familia Pérez..."
               className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-3 text-base text-white placeholder:text-indigo-300/45 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 transition"
             />
+          </div>
+
+          {/* Birthday Details */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label
+                htmlFor="birthdayDate"
+                className="flex items-center gap-2 text-sm font-semibold text-indigo-100 mb-2"
+              >
+                <CalendarDays className="w-4 h-4 text-cyan-300" />
+                <span>
+                  Fecha de cumpleaños{' '}
+                  <span className="text-xs font-normal text-indigo-300/70">(opcional)</span>
+                </span>
+              </label>
+              <input
+                id="birthdayDate"
+                type="date"
+                value={formData.birthdayDate ?? ''}
+                max={new Date().toISOString().slice(0, 10)}
+                onChange={(e) => {
+                  const birthdayDate = e.target.value;
+                  let completedAge = formData.completedAge;
+                  if (birthdayDate) {
+                    const birth = new Date(`${birthdayDate}T12:00:00`);
+                    const today = new Date();
+                    completedAge = today.getFullYear() - birth.getFullYear();
+                    const birthdayPassed =
+                      today.getMonth() > birth.getMonth() ||
+                      (today.getMonth() === birth.getMonth() && today.getDate() >= birth.getDate());
+                    if (!birthdayPassed) completedAge -= 1;
+                    completedAge = Math.max(0, completedAge);
+                  }
+                  setMagicUrl(null);
+                  onChange({ ...formData, birthdayDate, completedAge: completedAge || undefined });
+                }}
+                className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-3 text-base text-white focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 transition [color-scheme:dark]"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="completedAge"
+                className="flex items-center gap-2 text-sm font-semibold text-indigo-100 mb-2"
+              >
+                <Cake className="w-4 h-4 text-pink-300" />
+                <span>
+                  Edad cumplida{' '}
+                  <span className="text-xs font-normal text-indigo-300/70">(opcional)</span>
+                </span>
+              </label>
+              <input
+                id="completedAge"
+                type="number"
+                min="1"
+                max="120"
+                value={formData.completedAge ?? ''}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  updateField('completedAge', value ? Number(value) : undefined);
+                }}
+                placeholder="Ej. 30"
+                className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-3 text-base text-white placeholder:text-indigo-300/45 focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 transition"
+              />
+            </div>
           </div>
 
           {/* Message */}
