@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: #0f0720; font-family: 'Outfit', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+@keyframes bounce-gift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(6deg); } }
+@keyframes flicker { 0%, 100% { transform: scale(1, 1) rotate(-2deg); } 50% { transform: scale(.9, 1.14) rotate(2deg); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+
+.gift-bounce { animation: bounce-gift 1.6s ease-in-out infinite; }
+.gift-shake { animation: shake .5s ease-in-out infinite; }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .5s ease-in-out infinite; }
+.fade-up { animation: fade-up .9s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-bounce, .gift-shake, .flame, .fade-up { animation: none; }
+}
