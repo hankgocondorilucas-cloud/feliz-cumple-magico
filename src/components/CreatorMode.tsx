@@ -17,6 +17,7 @@ import {
   X,
   CalendarDays,
   Cake,
+  Upload,
 } from 'lucide-react';
 import type { BirthdayCardData, MelodyId, ThemeId } from '../types/birthday';
 import { THEME_LIST } from '../utils/themes';
@@ -37,6 +38,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
   const [magicUrl, setMagicUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [isTestingAudio, setIsTestingAudio] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -128,6 +130,53 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
     birthdayAudio.stopMelody();
     setIsTestingAudio(false);
     updateField('melody', melody);
+  };
+
+  const handleGalleryFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setMediaError(true);
+      return;
+    }
+
+    setIsUploading(true);
+    setMediaError(false);
+
+    try {
+      const sourceUrl = URL.createObjectURL(file);
+      const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = sourceUrl;
+      });
+
+      const maxSide = 900;
+      const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('No se pudo procesar la imagen');
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(sourceUrl);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      if (dataUrl.length > 700000) {
+        setMediaError(true);
+        setIsUploading(false);
+        return;
+      }
+
+      updateField('mediaUrl', dataUrl);
+    } catch {
+      setMediaError(true);
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   const safePreviewMedia = sanitizeMediaUrl(formData.mediaUrl);
@@ -353,6 +402,28 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
                 <span className="text-xs font-normal text-indigo-300/70">(opcional)</span>
               </span>
             </label>
+
+            <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-2 mb-3">
+              <label
+                htmlFor="galleryImage"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-emerald-500/15 border border-emerald-300/30 text-emerald-200 hover:bg-emerald-500/25 transition cursor-pointer"
+              >
+                <Upload className="w-4 h-4" />
+                <span>{isUploading ? 'Procesando...' : 'Elegir desde galería'}</span>
+              </label>
+              <input
+                id="galleryImage"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                onChange={handleGalleryFile}
+                disabled={isUploading}
+                className="sr-only"
+              />
+              <p className="self-center text-xs text-indigo-200/70 px-1">
+                La foto se optimiza automáticamente antes de mostrarla.
+              </p>
+            </div>
+
             <div className="relative">
               <input
                 id="mediaUrl"
