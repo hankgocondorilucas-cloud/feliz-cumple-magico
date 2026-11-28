@@ -39,9 +39,6 @@ export function sanitizeMediaUrl(raw?: string): string | undefined {
   if (!raw) return undefined;
   const trimmed = raw.trim();
   if (!trimmed) return undefined;
-  if (/^data:image\/((jpeg)|(png)|(webp)|(gif));base64,[a-z0-9+/=]+$/i.test(trimmed)) {
-    return trimmed;
-  }
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {

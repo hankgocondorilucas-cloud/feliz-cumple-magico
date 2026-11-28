@@ -171,7 +171,22 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
         return;
       }
 
-      updateField('mediaUrl', dataUrl);
+      const uploadResponse = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dataUrl }),
+      });
+
+      if (!uploadResponse.ok) {
+        throw new Error('No se pudo subir la imagen');
+      }
+
+      const result = await uploadResponse.json() as { url?: string };
+      if (!result.url) {
+        throw new Error('Vercel no devolvió una URL de imagen');
+      }
+
+      updateField('mediaUrl', result.url);
     } catch {
       setMediaError(true);
     } finally {
