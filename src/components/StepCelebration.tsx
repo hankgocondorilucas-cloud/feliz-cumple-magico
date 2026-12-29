@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { PartyPopper, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { PartyPopper, Volume2, VolumeX } from 'lucide-react';
 import type { BirthdayCardData } from '../types/birthday';
 import type { ThemeConfig } from '../utils/themes';
 
@@ -87,27 +87,23 @@ export function StepCelebration({
       )}
 
       {/* Main Celebration Card */}
-      <div className={`animate-card-reveal rounded-3xl p-6 sm:p-8 text-center ${theme.surfaceCard}`}>
-        <div
-          className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-5 ${theme.pillBadge}`}
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>¡Feliz Cumpleaños!</span>
-        </div>
-
+      <div className={`animate-card-reveal rounded-xl p-6 sm:p-8 text-center ${theme.surfaceCard}`}>
         <h1
-          className={`text-3xl sm:text-4xl leading-tight mb-5 ${theme.headingFont} ${theme.textPrimary}`}
+          className={`text-3xl sm:text-4xl leading-tight mb-4 ${theme.headingFont} ${theme.textPrimary}`}
         >
-          ¡Feliz Cumpleaños,{' '}
-          <span className={theme.accentText}>{data.recipientName}</span>
-          {data.completedAge ? `, ${data.completedAge} años!` : '!'}
+          ¡Feliz Cumpleaños!
         </h1>
 
-        {data.completedAge && (
-          <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold mb-5 ${theme.pillBadge}`}>
-            🎂 ¡{data.completedAge} años cumplidos!
-          </div>
-        )}
+        <div className="mb-5 flex flex-col items-center gap-2">
+          <p className={`text-xl sm:text-2xl font-bold ${theme.accentText}`}>
+            Para {data.recipientName}
+          </p>
+          {data.completedAge && (
+            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold ${theme.pillBadge}`}>
+              🎂 {data.completedAge} años cumplidos
+            </div>
+          )}
+        </div>
 
         {data.birthdayDate && (
           <p className={`text-sm sm:text-base mb-5 ${theme.textSecondary}`}>
@@ -120,7 +116,7 @@ export function StepCelebration({
         )}
 
         {data.mediaUrl && !imageError && (
-          <div className="mb-6 rounded-2xl overflow-hidden border border-white/15 shadow-lg bg-black/15">
+          <div className="mb-6 rounded-lg overflow-hidden border border-[#d6dee8] shadow-sm bg-[#f8fafc]">
             <img
               src={data.mediaUrl}
               alt={`Imagen de cumpleaños para ${data.recipientName}`}
@@ -131,9 +127,9 @@ export function StepCelebration({
         )}
 
         <div
-          className={`rounded-2xl p-5 mb-6 text-left sm:text-center border ${
+          className={`rounded-lg p-5 mb-6 text-left sm:text-center border ${
             theme.isLight
-              ? 'bg-rose-50/70 border-rose-200/70'
+              ? 'bg-[#f8fafc] border-[#d6dee8]'
               : 'bg-white/5 border-white/10'
           }`}
         >
@@ -155,7 +151,7 @@ export function StepCelebration({
         <button
           type="button"
           onClick={fireSideCannons}
-          className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-base font-bold transition-all duration-200 cursor-pointer ${theme.primaryButton}`}
+          className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg text-base font-bold transition-all duration-200 cursor-pointer ${theme.primaryButton}`}
         >
           <PartyPopper className="w-5 h-5" />
           <span>Lanzar más confeti</span>

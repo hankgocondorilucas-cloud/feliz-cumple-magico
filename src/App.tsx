@@ -71,19 +71,19 @@ export function App() {
   // 2. URL has invalid/corrupted ?data=... -> Graceful fallback
   if (urlState.hasParam && urlState.isInvalid) {
     return (
-      <div className="min-h-dvh w-full bg-gradient-to-br from-[#0e0722] via-[#170b33] to-[#0b132b] text-white flex items-center justify-center p-5">
-        <div className="max-w-md w-full rounded-3xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-7 text-center shadow-2xl">
-          <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center text-amber-300">
+      <div className="min-h-dvh w-full bg-[#f7f8fa] text-[#172033] flex items-center justify-center p-5">
+        <div className="max-w-md w-full rounded-xl bg-white border border-[#d6dee8] p-7 text-center shadow-[0_16px_40px_-20px_rgba(15,23,42,0.25)]">
+          <div className="w-14 h-14 mx-auto mb-4 rounded-lg bg-[#fef3c7] border border-[#fde68a] flex items-center justify-center text-[#92400e]">
             <AlertTriangle className="w-7 h-7" />
           </div>
           <h1 className="text-2xl font-bold mb-2">Enlace incompleto o inválido</h1>
-          <p className="text-sm text-indigo-200/85 mb-6">
+          <p className="text-sm text-[#64748b] mb-6">
             Parece que el enlace de cumpleaños se cortó al copiarse. Pide que te lo reenvíen completo o crea una nueva tarjeta ahora mismo.
           </p>
           <button
             type="button"
             onClick={handleGoToCreator}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-fuchsia-500 to-amber-400 text-white shadow-lg hover:brightness-110 transition cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-bold bg-[#2563eb] text-white shadow-sm hover:bg-[#1d4ed8] transition cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             <span>Crear mi propia tarjeta</span>

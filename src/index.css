@@ -7,6 +7,10 @@
     overscroll-behavior-y: contain;
   }
 
+  body {
+    background: #f7f8fa;
+  }
+
   .font-serif {
     font-family: 'Playfair Display', Georgia, serif;
   }

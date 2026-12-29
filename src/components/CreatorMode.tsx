@@ -197,35 +197,26 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
   const safePreviewMedia = sanitizeMediaUrl(formData.mediaUrl);
 
   return (
-    <div className="min-h-dvh w-full bg-gradient-to-br from-[#0e0722] via-[#170b33] to-[#0b132b] text-white px-4 py-7 sm:py-10">
-      {/* Background Glows */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-28 left-1/4 w-80 h-80 rounded-full bg-fuchsia-500/20 blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-cyan-500/15 blur-3xl" />
-      </div>
-
+    <div className="min-h-dvh w-full bg-[#f7f8fa] text-[#172033] px-4 py-7 sm:py-10">
       <div className="relative z-10 max-w-xl mx-auto">
         {/* Header */}
         <header className="text-center mb-7">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/30 text-fuchsia-200 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#e9eef5] border border-[#d6dee8] text-[#45536a] text-xs font-semibold mb-3">
             <Gift className="w-3.5 h-3.5" />
-            <span>Sin registros • 100% Enlace Mágico</span>
+            <span>Sin registros · Enlace personalizado</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
-            Crea una{' '}
-            <span className="bg-gradient-to-r from-fuchsia-300 via-pink-300 to-amber-200 bg-clip-text text-transparent">
-              Sorpresa de Cumpleaños
-            </span>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2 text-[#172033]">
+            Crea una sorpresa de cumpleaños
           </h1>
-          <p className="text-sm sm:text-base text-indigo-200/85 max-w-md mx-auto">
-            Personaliza la tarjeta, elige el tema y envía un enlace interactivo con velas, confeti y música por WhatsApp.
+          <p className="text-sm sm:text-base text-[#64748b] max-w-md mx-auto">
+            Personaliza la tarjeta, elige un tema y comparte una sorpresa interactiva por WhatsApp.
           </p>
         </header>
 
-        <div className="mb-5 rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3">
+        <div className="mb-5 rounded-lg bg-white border border-[#dde3ea] px-4 py-3 shadow-sm">
           <div className="flex items-center justify-between mb-2 text-xs">
-            <span className="font-semibold text-indigo-100">Progreso de tu tarjeta</span>
-            <span className="text-fuchsia-200">
+            <span className="font-semibold text-[#45536a]">Progreso de tu tarjeta</span>
+            <span className="text-[#2563eb] font-semibold">
               {Math.round(([
                 formData.recipientName.trim(),
                 formData.message.trim(),
@@ -235,9 +226,9 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
               ].filter(Boolean).length / 5) * 100)}%
             </span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-black/30">
+          <div className="h-2 overflow-hidden rounded-full bg-[#edf1f5]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 via-pink-500 to-amber-400 transition-all duration-500"
+              className="h-full rounded-full bg-[#2563eb] transition-all duration-500"
               style={{
                 width: `${Math.round(([
                   formData.recipientName.trim(),
@@ -254,13 +245,13 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
         {/* Form Card */}
         <form
           onSubmit={handleGenerateLink}
-          className="rounded-3xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-5 sm:p-7 shadow-2xl space-y-5"
+          className="rounded-xl bg-white border border-[#dde3ea] p-5 sm:p-7 shadow-[0_12px_30px_-18px_rgba(15,23,42,0.22)] space-y-5"
         >
           {/* Recipient Name */}
           <div>
             <label
               htmlFor="recipientName"
-              className="flex items-center gap-2 text-sm font-semibold text-indigo-100 mb-2"
+              className="flex items-center gap-2 text-sm font-semibold text-[#45536a] mb-2"
             >
               <User className="w-4 h-4 text-fuchsia-300" />
               <span>
@@ -274,11 +265,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
               value={formData.recipientName}
               onChange={(e) => updateField('recipientName', e.target.value)}
               placeholder="Ej. Sofía, Carlos, Mamá..."
-              className={`w-full rounded-xl bg-black/30 border px-4 py-3 text-base text-white placeholder:text-indigo-300/45 focus:outline-none focus:ring-2 transition ${
-                nameError
-                  ? 'border-rose-400 focus:ring-rose-400/40'
-                  : 'border-white/15 focus:border-fuchsia-400 focus:ring-fuchsia-400/30'
-              }`}
+              className="w-full rounded-lg bg-white border border-[#cbd5e1] pl-4 pr-10 py-3 text-sm text-[#172033] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition"
             />
             {nameError && (
               <p className="mt-1.5 text-xs font-medium text-rose-300">
@@ -291,7 +278,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
           <div>
             <label
               htmlFor="senderName"
-              className="flex items-center gap-2 text-sm font-semibold text-indigo-100 mb-2"
+              className="flex items-center gap-2 text-sm font-semibold text-[#45536a] mb-2"
             >
               <Sparkles className="w-4 h-4 text-cyan-300" />
               <span>
@@ -305,7 +292,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
               value={formData.senderName ?? ''}
               onChange={(e) => updateField('senderName', e.target.value)}
               placeholder="Ej. Tu mejor amiga, Familia Pérez..."
-              className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-3 text-base text-white placeholder:text-indigo-300/45 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 transition"
+              className="w-full rounded-lg bg-white border border-[#cbd5e1] px-4 py-3 text-base text-[#172033] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition"
             />
           </div>
 
@@ -314,7 +301,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
             <div>
               <label
                 htmlFor="birthdayDate"
-                className="flex items-center gap-2 text-sm font-semibold text-indigo-100 mb-2"
+                className="flex items-center gap-2 text-sm font-semibold text-[#45536a] mb-2"
               >
                 <CalendarDays className="w-4 h-4 text-cyan-300" />
                 <span>
@@ -343,14 +330,14 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
                   setMagicUrl(null);
                   onChange({ ...formData, birthdayDate, completedAge: completedAge || undefined });
                 }}
-                className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-3 text-base text-white focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 transition [color-scheme:dark]"
+                className="w-full rounded-lg bg-white border border-[#cbd5e1] px-4 py-3 text-base text-[#172033] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition"
               />
             </div>
 
             <div>
               <label
                 htmlFor="completedAge"
-                className="flex items-center gap-2 text-sm font-semibold text-indigo-100 mb-2"
+                className="flex items-center gap-2 text-sm font-semibold text-[#45536a] mb-2"
               >
                 <Cake className="w-4 h-4 text-pink-300" />
                 <span>
@@ -369,7 +356,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
                   updateField('completedAge', value ? Number(value) : undefined);
                 }}
                 placeholder="Ej. 30"
-                className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-3 text-base text-white placeholder:text-indigo-300/45 focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 transition"
+                className="w-full rounded-lg bg-white border border-[#cbd5e1] px-4 py-3 text-base text-[#172033] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition"
               />
             </div>
           </div>
@@ -379,7 +366,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
             <div className="flex items-center justify-between mb-2">
               <label
                 htmlFor="message"
-                className="flex items-center gap-2 text-sm font-semibold text-indigo-100"
+                className="flex items-center gap-2 text-sm font-semibold text-[#45536a]"
               >
                 <MessageCircle className="w-4 h-4 text-amber-300" />
                 <span>Mensaje de felicitación</span>
@@ -401,7 +388,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
               value={formData.message}
               onChange={(e) => updateField('message', e.target.value)}
               placeholder="¡Deseo que hoy sea un día mágico lleno de alegría, abrazos y momentos inolvidables! 🎂✨"
-              className="w-full rounded-xl bg-black/30 border border-white/15 px-4 py-3 text-base text-white placeholder:text-indigo-300/45 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-300/30 transition resize-none"
+              className="w-full rounded-lg bg-white border border-[#cbd5e1] px-4 py-3 text-base text-[#172033] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition resize-none"
             />
           </div>
 
@@ -409,7 +396,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
           <div>
             <label
               htmlFor="mediaUrl"
-              className="flex items-center gap-2 text-sm font-semibold text-indigo-100 mb-2"
+              className="flex items-center gap-2 text-sm font-semibold text-[#45536a] mb-2"
             >
               <ImageIcon className="w-4 h-4 text-emerald-300" />
               <span>
@@ -446,7 +433,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
                 value={formData.mediaUrl ?? ''}
                 onChange={(e) => updateField('mediaUrl', e.target.value)}
                 placeholder="https://media.giphy.com/..."
-                className="w-full rounded-xl bg-black/30 border border-white/15 pl-4 pr-10 py-3 text-sm text-white placeholder:text-indigo-300/45 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-300/30 transition"
+                className="w-full rounded-lg bg-white border border-[#cbd5e1] px-4 py-3 text-sm text-[#172033] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition cursor-pointer"
               />
               {formData.mediaUrl && (
                 <button
@@ -467,7 +454,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
             )}
 
             {safePreviewMedia && (
-              <div className="mt-3 rounded-2xl overflow-hidden border border-white/15 bg-black/30 p-2">
+              <div className="mt-3 rounded-lg overflow-hidden border border-[#d6dee8] bg-[#f8fafc] p-2">
                 {!mediaError ? (
                   <img
                     src={safePreviewMedia}
@@ -486,7 +473,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
 
           {/* Theme Selector */}
           <div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-indigo-100 mb-2.5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#45536a] mb-2.5">
               <Palette className="w-4 h-4 text-pink-300" />
               <span>Tema visual</span>
             </div>
@@ -498,20 +485,20 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
                     key={themeOption.id}
                     type="button"
                     onClick={() => updateField('theme', themeOption.id as ThemeId)}
-                    className={`flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 p-3 rounded-2xl border text-left transition cursor-pointer ${
+                    className={`flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 p-3 rounded-lg border text-left transition cursor-pointer ${
                       isSelected
-                        ? 'bg-white/15 border-fuchsia-400 shadow-[0_0_20px_rgba(232,121,249,0.28)]'
-                        : 'bg-black/25 border-white/10 hover:border-white/25'
+                        ? 'bg-[#eff6ff] border-[#2563eb] shadow-sm'
+                        : 'bg-white border-[#d6dee8] hover:border-[#94a3b8]'
                     }`}
                   >
                     <div
-                      className={`w-9 h-9 sm:w-full sm:h-6 rounded-xl bg-gradient-to-r shrink-0 ${themeOption.swatchGradient}`}
+                      className={`w-9 h-9 sm:w-full sm:h-6 rounded-md shrink-0 ${themeOption.swatchGradient}`}
                     />
                     <div>
-                      <div className="text-sm font-bold text-white leading-tight">
+                      <div className="text-sm font-bold text-[#172033] leading-tight">
                         {themeOption.name}
                       </div>
-                      <div className="text-[11px] text-indigo-200/75 leading-snug mt-0.5">
+                      <div className="text-[11px] text-[#64748b] leading-snug mt-0.5">
                         {themeOption.tagline}
                       </div>
                     </div>
@@ -526,7 +513,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
             <div className="flex items-center justify-between gap-2 mb-2">
               <label
                 htmlFor="melody"
-                className="flex items-center gap-2 text-sm font-semibold text-indigo-100"
+                className="flex items-center gap-2 text-sm font-semibold text-[#45536a]"
               >
                 <Music className="w-4 h-4 text-violet-300" />
                 <span>Melodía de fondo (Cumpleaños Feliz)</span>
@@ -557,7 +544,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
               id="melody"
               value={formData.melody}
               onChange={(e) => handleMelodyChange(e.target.value as MelodyId)}
-              className="w-full rounded-xl bg-black/40 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-400/30 transition cursor-pointer"
+              className="w-full rounded-lg bg-white border border-[#cbd5e1] px-4 py-3 text-sm text-[#172033] focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition cursor-pointer"
             >
               {MELODY_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id} className="bg-[#160b2e] text-white">
@@ -572,7 +559,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
             <button
               type="button"
               onClick={handlePreviewClick}
-              className="sm:w-2/5 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer"
+              className="sm:w-2/5 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg text-sm font-bold bg-white hover:bg-[#f8fafc] text-[#334155] border border-[#cbd5e1] transition cursor-pointer"
             >
               <Eye className="w-4 h-4" />
               <span>Vista previa</span>
@@ -580,7 +567,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
 
             <button
               type="submit"
-              className="sm:w-3/5 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-base font-bold bg-gradient-to-r from-fuchsia-500 via-pink-500 to-amber-400 text-white shadow-[0_8px_30px_rgba(236,72,153,0.45)] hover:brightness-110 active:scale-[0.98] transition cursor-pointer"
+              className="sm:w-3/5 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-base font-bold bg-[#2563eb] text-white shadow-sm hover:bg-[#1d4ed8] active:bg-[#1e40af] transition cursor-pointer"
             >
               <Wand2 className="w-5 h-5" />
               <span>Generar Enlace Mágico</span>
@@ -590,16 +577,16 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
 
         {/* Generated Magic Link Result */}
         {magicUrl && (
-          <section className="mt-6 rounded-3xl bg-emerald-500/10 backdrop-blur-xl border border-emerald-400/35 p-5 sm:p-6 shadow-xl animate-card-reveal">
-            <div className="flex items-center gap-2 text-emerald-300 text-sm font-bold mb-2">
+          <section className="mt-6 rounded-xl bg-[#f0fdf4] border border-[#bbf7d0] p-5 sm:p-6 shadow-sm animate-card-reveal">
+            <div className="flex items-center gap-2 text-[#166534] text-sm font-bold mb-2">
               <Sparkles className="w-4 h-4" />
-              <span>¡Tu Enlace Mágico está listo!</span>
+              <span>Tu enlace está listo</span>
             </div>
-            <p className="text-xs text-emerald-100/80 mb-3">
+            <p className="text-xs text-[#4d6655] mb-3">
               Toda la tarjeta va codificada dentro del enlace, sin necesidad de base de datos.
             </p>
 
-            <div className="rounded-xl bg-black/40 border border-white/15 px-3.5 py-2.5 text-xs text-indigo-100 break-all max-h-24 overflow-y-auto mb-4 select-all">
+            <div className="rounded-lg bg-white border border-[#d6dee8] px-3.5 py-2.5 text-xs text-[#45536a] break-all max-h-24 overflow-y-auto mb-4 select-all">
               {magicUrl}
             </div>
 
@@ -610,7 +597,7 @@ export function CreatorMode({ formData, onChange, onPreview }: CreatorModeProps)
                 className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition cursor-pointer ${
                   copied
                     ? 'bg-emerald-500 text-slate-950'
-                    : 'bg-white/15 hover:bg-white/25 text-white border border-white/20'
+                    : 'bg-white hover:bg-[#f8fafc] text-[#334155] border border-[#cbd5e1]'
                 }`}
               >
                 {copied ? (

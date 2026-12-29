@@ -66,14 +66,14 @@ export function GiftMode({ data, isPreview = false, onExitToCreator }: GiftModeP
       {/* Preview Mode Top Bar */}
       {isPreview && (
         <div className="sticky top-0 z-50 w-full px-4 pt-3">
-          <div className="max-w-lg mx-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/85 text-white backdrop-blur-md border border-white/15 shadow-lg">
-            <span className="text-xs font-semibold tracking-wide uppercase text-amber-300">
+          <div className="max-w-lg mx-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white text-[#334155] border border-[#d6dee8] shadow-md">
+            <span className="text-xs font-semibold tracking-wide uppercase text-[#2563eb]">
               Modo Vista Previa
             </span>
             <button
               type="button"
               onClick={handleExit}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#eef4fb] hover:bg-[#dbeafe] text-[#334155] border border-[#d6dee8] transition cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Volver a editar</span>
